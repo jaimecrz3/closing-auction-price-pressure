@@ -41,6 +41,7 @@ __pycache__/
 /presentation/**/*.png
 /presentation/**/*.jpg
 /presentation/**/aggregate_figures/
+/presentation/final_poster/
 
 # PowerPoint generation scripts
 /src/build_progress_update.py

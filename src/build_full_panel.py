@@ -43,6 +43,8 @@ def price_for(table,symbol,date):
     return sec,table.get((sec,date),{})
 
 def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    DIAG.mkdir(parents=True,exist_ok=True)
     SPEC.read_text(encoding='utf-8')
     protected=[SPEC,ROOT/'design_decisions.md']+[p for base in ['data/raw_bloomberg','presentation'] for p in (ROOT/base).rglob('*') if p.is_file()]
     hashes={p:sha(p) for p in protected}
@@ -78,8 +80,14 @@ def main():
     assert sorted(cont)==expected and len(cont)==16
     schedule={r['session_date']:{**r,'close_minute':int(r['close_minute'])} for r in anchors}
     schedule['2026-01-02']={'close_minute':960}
-    settings=json.loads((ROOT/'.vscode/settings.json').read_text())
-    root=Path(os.environ.get('RISKLAB_DATA_ROOT',settings['terminal.integrated.env.windows']['RISKLAB_DATA_ROOT']))
+    root_value=os.environ.get('RISKLAB_DATA_ROOT')
+    if not root_value:
+        settings_path=ROOT/'.vscode/settings.json'
+        settings=json.loads(settings_path.read_text()) if settings_path.exists() else {}
+        root_value=settings.get('terminal.integrated.env.windows',{}).get('RISKLAB_DATA_ROOT')
+    if not root_value:
+        raise RuntimeError('Set RISKLAB_DATA_ROOT to the external read-only RiskLab root (containing _catalog).')
+    root=Path(root_value)
     os.environ['RISKLAB_DATA_ROOT']=str(root);sys.path.insert(0,str(root/'_catalog'))
     import data_paths as dp
     availability=pd.read_csv(DIAG/'candidate_intraday_availability.csv').set_index('symbol')
