@@ -2,9 +2,6 @@
 
 An empirical study of late-day price movements, overnight reversals, and the role of closing auctions in U.S. equities.
 
-**MMF 1941 — Financial Data Analysis & Strategies**  
-Master of Mathematical Finance | University of Toronto
-
 ---
 
 ## Research Question
@@ -112,12 +109,6 @@ This GitHub repository contains the research code, tests, and methodological doc
 The underlying RiskLab and Bloomberg data are licensed and are not redistributed publicly. Rebuilding the analytical panel requires access to those sources.
 
 The private course delivery includes the saved analytical panel, source workbooks, results, and reproduction instructions.
-
-## Project Status
-
-**Empirical research completed — November 2026.**
-
-The project has been validated and delivered to the shared course workspace. Project 2 has also been selected for the final research poster.
 
 ---
 
